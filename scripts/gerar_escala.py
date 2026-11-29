@@ -15,6 +15,7 @@ Regras aplicadas:
   - rodízio: penaliza repetir o mesmo turno e quem já trabalhou mais
   - pares em "nunca_juntos" nunca caem no mesmo turno
   - refeições: Manhã = café, Tarde = almoço + lanche, Noite = janta (churrasco só em 01/01)
+  - 31/12: chegada às 15h, só café da tarde e ceia
   - 03/01: limpeza final geral com todo mundo presente
 
 Os resultados de sorteios NÃO passam por aqui e nunca devem ir para o repositório.
@@ -38,7 +39,7 @@ def refeicao(nome, cozinha="F"):
 
 CAFE, ALMOCO, JANTA = refeicao("café da manhã"), refeicao("almoço + lanche"), refeicao("janta")
 PLANO = {
-    "31/12": {"Manhã": CAFE, "Tarde": ALMOCO, "Noite": refeicao("ceia")},
+    "31/12": {"Tarde": refeicao("café da tarde"), "Noite": refeicao("ceia")},  # chegada às 15h,
     "01/01": {"Manhã": CAFE, "Tarde": ALMOCO, "Noite": refeicao("churrasco", cozinha="M")},
     "02/01": {"Manhã": CAFE, "Tarde": ALMOCO, "Noite": JANTA},
     "03/01": {"Manhã": CAFE, "Tarde": ALMOCO + [("Limpeza final geral", "todos", None)]},
