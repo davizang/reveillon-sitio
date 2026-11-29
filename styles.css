@@ -46,6 +46,7 @@ svg.i { width: 34px; height: 34px; flex: none; fill: none; stroke: currentColor;
 .hero-title { margin: 0; font: 800 clamp(3.6rem, 18vw, 8rem)/.88 var(--display); letter-spacing: -.035em; color: #fff; }
 .hero-dates { margin: 14px 0 6px; color: var(--gold); font: 500 1.15rem var(--display); letter-spacing: .08em; }
 .hero-sub { margin: 0 0 22px; color: var(--muted); max-width: 34ch; }
+.hero-sub strong { display: block; color: #fff; font: 700 1.35rem/1.2 var(--display); margin-bottom: 4px; }
 .countdown { display: flex; gap: 14px; align-items: baseline; font: 500 1.1rem var(--body); color: var(--muted); }
 .countdown b { font: 800 clamp(2.2rem, 11vw, 3.2rem)/1 var(--display); color: #fff; font-variant-numeric: tabular-nums; margin-right: 2px; }
 .countdown-note { margin: 4px 0 26px; color: var(--muted); font-size: .9rem; }
