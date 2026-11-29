@@ -39,7 +39,7 @@ def refeicao(nome, cozinha="F"):
 
 CAFE, ALMOCO, JANTA = refeicao("café da manhã"), refeicao("almoço + lanche"), refeicao("janta")
 PLANO = {
-    "31/12": {"Tarde": refeicao("café da tarde"), "Noite": refeicao("ceia")},  # chegada às 15h,
+    "31/12": {"Tarde": refeicao("café da tarde"), "Noite": refeicao("ceia")},  # chegada às 15h
     "01/01": {"Manhã": CAFE, "Tarde": ALMOCO, "Noite": refeicao("churrasco", cozinha="M")},
     "02/01": {"Manhã": CAFE, "Tarde": ALMOCO, "Noite": JANTA},
     "03/01": {"Manhã": CAFE, "Tarde": ALMOCO + [("Limpeza final geral", "todos", None)]},
