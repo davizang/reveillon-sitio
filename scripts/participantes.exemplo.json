@@ -1,0 +1,11 @@
+{
+  "_leia": "Copie para scripts/participantes.local.json (ignorado pelo git) e preencha com as respostas do Forms.",
+  "pessoas": [
+    { "nome": "Fulana",   "categoria": "Jovem",               "sexo": "F", "dias": ["31/12", "01/01", "02/01", "03/01"] },
+    { "nome": "Ciclano",  "categoria": "Jovem há mais tempo", "sexo": "M", "dias": ["31/12", "01/01"] }
+  ],
+  "nunca_juntos": [
+    ["Sami", "Vitor"],
+    ["Sami", "Davi"]
+  ]
+}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réveillon no Sítio</title>
+<meta name="description" content="31/12 a 03/01 — cronograma, inscrição, escala e regras dos sorteios.">
+<meta property="og:title" content="Réveillon no Sítio 🎆">
+<meta property="og:description" content="31/12 a 03/01 · Piscina, futebol, trilha e a virada sob as estrelas. Faça sua inscrição!">
+<meta name="theme-color" content="#141B3D">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#cronograma">Pular para o conteúdo</a>
+
+<header class="hero" id="topo">
+  <canvas id="fogos" aria-hidden="true"></canvas>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="hero-kicker">Virada 2026 → 2027</p>
+    <h1 class="hero-title">Réveillon<span>no sítio</span></h1>
+    <p class="hero-dates"><strong>31/12</strong> a <strong>03/01</strong> · quatro dias de mato, piscina e bagunça</p>
+
+    <div class="countdown" id="countdown" role="timer" aria-live="off" aria-label="Contagem regressiva para a virada">
+      <div><b id="cd-d">--</b><small>dias</small></div>
+      <div><b id="cd-h">--</b><small>horas</small></div>
+      <div><b id="cd-m">--</b><small>min</small></div>
+      <div><b id="cd-s">--</b><small>seg</small></div>
+    </div>
+    <p class="countdown-note" id="countdown-note">para a meia-noite</p>
+
+    <a class="btn btn-gold" href="#inscricao">Fazer minha inscrição</a>
+  </div>
+  <svg class="treeline" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 160V96l30-22 22 18 26-40 30 34 18-20 34 30 40-58 30 46 20-16 28 26 26-36 36 44 24-14 40 22 30-50 26 38 22-12 30 30 34-52 30 44 24-20 26 26 24-8 0-30 40-26 40 26 0 30h60V92l16 6 22-34 30 38 18-14 30 26 34-48 28 40 22-16 32 30 26-30 30 34 20-12 30 24 40-56 32 50 26-18 30 28 28-32 30 30v66z" fill="#0F2A22"/>
+  </svg>
+</header>
+
+<nav class="quicknav" aria-label="Seções">
+  <a href="#cronograma">Cronograma</a>
+  <a href="#inscricao">Inscrição</a>
+  <a href="#escala">Escala</a>
+  <a href="#sorteios">Sorteios</a>
+  <a href="#sitio">O sítio</a>
+</nav>
+
+<main>
+  <!-- CRONOGRAMA -->
+  <section class="section" id="cronograma">
+    <h2>Cronograma</h2>
+    <p class="lead">Toque no dia para ver a programação.</p>
+
+    <div class="tabs" role="tablist" aria-label="Dias">
+      <button role="tab" id="tab-31" aria-controls="dia-31" aria-selected="true"><span>Qui</span>31/12</button>
+      <button role="tab" id="tab-01" aria-controls="dia-01" aria-selected="false" tabindex="-1"><span>Sex</span>01/01</button>
+      <button role="tab" id="tab-02" aria-controls="dia-02" aria-selected="false" tabindex="-1"><span>Sáb</span>02/01</button>
+      <button role="tab" id="tab-03" aria-controls="dia-03" aria-selected="false" tabindex="-1"><span>Dom</span>03/01</button>
+    </div>
+
+    <div class="day" role="tabpanel" id="dia-31" aria-labelledby="tab-31">
+      <h3>A virada</h3>
+      <ol class="timeline">
+        <li><i>🚗</i><div><b>Chegada</b><p>Acomodar as coisas e escolher o colchão bom.</p></div></li>
+        <li><i>🏊</i><div><b>Piscina</b><p>Primeiro mergulho do fim de ano.</p></div></li>
+        <li><i>⚽</i><div><b>Futebol na quadra</b><p>No fim da tarde, quando o sol der trégua.</p></div></li>
+        <li><i>🍗</i><div><b>Ceia</b><p>Todo mundo junto à mesa.</p></div></li>
+        <li><i>🏮</i><div><b>Lanterna</b><p>Soltura das lanternas antes da meia-noite.</p></div></li>
+        <li class="big"><i>🎆</i><div><b>Virada</b><p>Contagem regressiva e feliz 2027!</p></div></li>
+      </ol>
+    </div>
+
+    <div class="day" role="tabpanel" id="dia-01" aria-labelledby="tab-01" hidden>
+      <h3>Ano novo, ressaca leve</h3>
+      <ol class="timeline">
+        <li><i>🥞</i><div><b>Brunch</b><p>Sem horário para acordar.</p></div></li>
+        <li><i>🎈</i><div><b>Guerra de bexiga</b><p>Ninguém sai seco.</p></div></li>
+        <li><i>🛝</i><div><b>Lona + piscina</b><p>Escorregador de lona com sabão, depois a piscina.</p></div></li>
+        <li><i>🔦</i><div><b>Esconde-esconde com lanterna</b><p>À noite, nos 13 hectares.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="day" role="tabpanel" id="dia-02" aria-labelledby="tab-02" hidden>
+      <h3>Dia de mato</h3>
+      <ol class="timeline">
+        <li><i>🥾</i><div><b>Trilha cedo</b><p>Saída de manhã cedo, antes do calor. Leve tênis e garrafinha.</p></div></li>
+        <li><i>😴</i><div><b>Descanso / piscina</b><p>Rede, sombra e água.</p></div></li>
+        <li><i>⚽</i><div><b>Futebol</b><p>Revanche na quadra.</p></div></li>
+        <li><i>🍝</i><div><b>Janta</b><p>Última noite completa juntos.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="day" role="tabpanel" id="dia-03" aria-labelledby="tab-03" hidden>
+      <h3>Despedida</h3>
+      <ol class="timeline">
+        <li><i>🛝</i><div><b>Lona + piscina</b><p>Último escorregão.</p></div></li>
+        <li><i>🍽️</i><div><b>Almoço</b><p>Para fechar bem.</p></div></li>
+        <li><i>🧹</i><div><b>Limpeza final</b><p>Todo mundo ajuda a deixar o sítio como encontramos.</p></div></li>
+        <li><i>👋</i><div><b>Volta</b><p>Até o próximo!</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- INSCRIÇÃO -->
+  <section class="section section-paper" id="inscricao">
+    <h2>Inscrição</h2>
+    <p class="lead">Diga seu nome, quais dias você vai estar lá e sua categoria: <b>Jovem</b> ou <b>Jovem há mais tempo</b>. Isso monta a escala de tarefas.</p>
+
+    <a class="btn btn-night btn-block" id="form-open" href="#" target="_blank" rel="noopener">Abrir formulário</a>
+    <p class="hint">Se o formulário abaixo não carregar bem no celular, use o botão acima.</p>
+
+    <div class="form-frame" id="form-frame">
+      <p class="form-empty" id="form-empty">O formulário aparece aqui assim que for publicado.</p>
+    </div>
+  </section>
+
+  <!-- ESCALA -->
+  <section class="section" id="escala">
+    <h2>Escala de tarefas</h2>
+    <p class="lead">Por dia e turno. Só entra quem estiver presente no dia, com rodízio para ninguém pegar sempre o mesmo turno.</p>
+    <div id="escala-root" aria-live="polite">
+      <div class="soon"><span aria-hidden="true">🗓️</span><b>Em breve</b><p>A escala sai depois que as inscrições fecharem.</p></div>
+    </div>
+  </section>
+
+  <!-- SORTEIOS -->
+  <section class="section section-paper" id="sorteios">
+    <h2>Sorteios</h2>
+    <p class="lead">A participação é obrigatória, e o sorteio é feito dentro de cada grupo.</p>
+
+    <div class="draws">
+      <article class="draw draw-onca">
+        <span class="draw-emoji" aria-hidden="true">🐆</span>
+        <h3>Amigo da onça</h3>
+        <p class="draw-who">Grupo: Jovens</p>
+        <ul>
+          <li>Valor máximo de <b>R$ 20</b>.</li>
+          <li>O presente tem que ser zoeira. Quanto mais inútil, melhor.</li>
+          <li>Você só tira alguém do seu grupo.</li>
+        </ul>
+      </article>
+      <article class="draw draw-secreto">
+        <span class="draw-emoji" aria-hidden="true">🎁</span>
+        <h3>Amigo secreto</h3>
+        <p class="draw-who">Grupo: Jovens há mais tempo</p>
+        <ul>
+          <li>Valor: <b>a definir</b>.</li>
+          <li>Presente de verdade, com carinho.</li>
+          <li>Você só tira alguém do seu grupo.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="hint">O resultado é enviado individualmente para cada um e nunca é publicado aqui.</p>
+  </section>
+
+  <!-- SÍTIO -->
+  <section class="section" id="sitio">
+    <h2>Sobre o sítio</h2>
+    <div class="facts">
+      <div class="fact"><b>13</b><span>hectares de mato para explorar</span></div>
+      <div class="fact"><i aria-hidden="true">⚽</i><span>Quadra de futebol</span></div>
+      <div class="fact"><i aria-hidden="true">🏊</i><span>Piscina pequena (e disputada)</span></div>
+      <div class="fact"><i aria-hidden="true">🌳</i><span>Trilha no meio da mata</span></div>
+    </div>
+    <h3 class="sub">O que levar</h3>
+    <ul class="checklist">
+      <li>Roupa de banho e toalha</li>
+      <li>Tênis para trilha e chuteira</li>
+      <li>Repelente e protetor solar</li>
+      <li>Lanterna (para o esconde-esconde)</li>
+      <li>Roupa branca para a virada</li>
+      <li>Seu presente do sorteio</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Feito com carinho para a virada no sítio 🎆</p>
+  <a href="#topo">Voltar ao topo</a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

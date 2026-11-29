@@ -1,0 +1,4 @@
+# Dados pessoais e resultados de sorteio: NUNCA publicar
+*.local.json
+sorteio*
+resultado*
