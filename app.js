@@ -3,7 +3,7 @@
    Cole o link do seu Google Forms (o link de "Enviar" → ícone <>,
    ou o link normal terminando em /viewform).
    ===================================================== */
-const FORM_URL = "https://docs.google.com/forms/d/e/COLE_AQUI_O_ID_DO_FORM/viewform";
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdlxTrKB0qU2TV7ILI49EAe-ulktzv4UIpmZrE85UEb3KU5GA/viewform";
 
 // Horário da virada (horário de Brasília)
 const VIRADA = new Date("2027-01-01T00:00:00-03:00");
