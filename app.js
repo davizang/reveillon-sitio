@@ -86,93 +86,90 @@ const VIRADA = new Date("2027-01-01T00:00:00-03:00");
     if (!res.ok) return;
     const data = await res.json();
     if (!data.publicada || !Array.isArray(data.dias) || !data.dias.length) return;
-
-    const icon = { "Manhã": "🌅", "Tarde": "☀️", "Noite": "🌙" };
+    const look = { "Manhã": ["t-manha", "i-cup"], "Tarde": ["t-fim", "i-pool"], "Noite": ["t-noite", "i-lantern"] };
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
     root.innerHTML = data.dias.map(dia => `
-      <div class="escala-day">
+      <div class="esc-day">
         <h3>${esc(dia.data)}${dia.titulo ? `<small>${esc(dia.titulo)}</small>` : ""}</h3>
-        ${(dia.turnos || []).map(t => `
-          <div class="shift">
-            <h4><span aria-hidden="true">${icon[t.turno] || "•"}</span>${esc(t.turno)}</h4>
-            <dl>
-              ${(t.tarefas || []).map(tf => `
-                <div class="task"><dt>${esc(tf.tarefa)}</dt><dd>${(tf.pessoas || []).map(esc).join(", ") || "—"}</dd></div>
-              `).join("")}
-            </dl>
-          </div>`).join("")}
+        ${(dia.turnos || []).map(t => {
+          const [cls, ico] = look[t.turno] || ["t-tarde", "i-fire"];
+          return `<div class="esc-band ${cls}">
+            <b><svg class="i"><use href="#${ico}"/></svg>${esc(t.turno)}</b>
+            <dl>${(t.tarefas || []).map(tf => `<div class="task"><dt>${esc(tf.tarefa)}</dt><dd>${(tf.pessoas || []).map(esc).join(", ") || "—"}</dd></div>`).join("")}</dl>
+          </div>`;
+        }).join("")}
       </div>`).join("");
   } catch (e) { /* mantém "Em breve" */ }
 })();
 
-/* ---------- Fogos na capa ---------- */
+/* ---------- Fogos (capa, faixa da virada e rodapé) ---------- */
 (function fireworks() {
-  const canvas = document.getElementById("fogos");
-  const ctx = canvas.getContext("2d");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const colors = ["#F2C14E", "#FFE08A", "#5CC8D0", "#FF8FA3", "#FFFFFF", "#9BE58F"];
-  let W, H, dpr, parts = [], rockets = [], running = true;
 
-  function size() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = canvas.clientWidth; H = canvas.clientHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  function burst(x, y) {
-    const c = colors[Math.random() * colors.length | 0];
-    const n = 46 + Math.random() * 30;
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2, v = 1.4 + Math.random() * 2.6;
-      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c, r: 1.6 + Math.random() });
+  document.querySelectorAll("canvas.fw").forEach(canvas => {
+    const ctx = canvas.getContext("2d");
+    const hero = canvas.classList.contains("fw-hero");
+    let W = 0, H = 0, parts = [], rockets = [], visible = false, looping = false;
+
+    function size() {
+      const d = Math.min(devicePixelRatio || 1, 2);
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      canvas.width = W * d; canvas.height = H * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
     }
-  }
-  function launch() {
-    rockets.push({ x: W * (.15 + Math.random() * .7), y: H, vy: -(6 + Math.random() * 3), ty: H * (.12 + Math.random() * .3) });
-  }
-  function frame() {
-    if (!running) return;
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.fillStyle = "rgba(0,0,0,.22)";
-    ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = "lighter";
-    rockets = rockets.filter(r => {
-      r.y += r.vy; r.vy += .06;
-      ctx.fillStyle = "#FFE08A"; ctx.fillRect(r.x, r.y, 2, 6);
-      if (r.y <= r.ty || r.vy >= 0) { burst(r.x, r.y); return false; }
-      return true;
-    });
-    parts = parts.filter(p => {
-      p.x += p.vx; p.y += p.vy; p.vy += .035; p.vx *= .985; p.vy *= .985; p.life -= .012;
-      ctx.globalAlpha = Math.max(p.life, 0);
-      ctx.fillStyle = p.c;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
-      return p.life > 0;
-    });
-    ctx.globalAlpha = 1;
-    if (Math.random() < .025) launch();
-    requestAnimationFrame(frame);
-  }
-  size(); addEventListener("resize", size);
-  if (reduce) {
-    // Um único "quadro" estático de fogos
-    for (let i = 0; i < 3; i++) burst(W * (.2 + i * .3), H * (.2 + (i % 2) * .1));
-    parts.forEach(p => { for (let k = 0; k < 18; k++) { p.x += p.vx; p.y += p.vy; } ctx.fillStyle = p.c; ctx.globalAlpha = .7; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); });
-    return;
-  }
-  // Abertura: três estouros seguidos, depois ritmo calmo
-  [0, 350, 700].forEach(t => setTimeout(launch, t));
-  // Pausa quando a capa sai da tela (economiza bateria)
-  new IntersectionObserver(([e]) => {
-    const was = running; running = e.isIntersecting;
-    if (running && !was) requestAnimationFrame(frame);
-  }).observe(canvas);
-  requestAnimationFrame(frame);
-  // Toque na capa solta um fogo
-  document.querySelector(".hero").addEventListener("pointerdown", e => {
-    if (e.target.closest("a,button")) return;
-    const r = canvas.getBoundingClientRect();
-    burst(e.clientX - r.left, e.clientY - r.top);
+    const k = () => (H < 260 ? .55 : 1);
+    function burst(x, y) {
+      const c = colors[Math.random() * colors.length | 0], n = (36 + Math.random() * 30) * (k() < 1 ? .7 : 1);
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2, v = (1.4 + Math.random() * 2.6) * k();
+        parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c, r: (1.5 + Math.random()) * (k() < 1 ? .8 : 1) });
+      }
+    }
+    function launch() {
+      rockets.push({ x: W * (.15 + Math.random() * .7), y: H, vy: -(6 + Math.random() * 3) * Math.sqrt(k()), ty: H * (.12 + Math.random() * .3) });
+    }
+    function frame() {
+      if (!visible) { looping = false; return; }
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0,0,0,.22)"; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+      rockets = rockets.filter(r => {
+        r.y += r.vy; r.vy += .06 * k();
+        ctx.fillStyle = "#FFE08A"; ctx.fillRect(r.x, r.y, 2, 6);
+        if (r.y <= r.ty || r.vy >= 0) { burst(r.x, r.y); return false; }
+        return true;
+      });
+      parts = parts.filter(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += .035 * k(); p.vx *= .985; p.vy *= .985; p.life -= .012;
+        ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+        return p.life > 0;
+      });
+      ctx.globalAlpha = 1;
+      if (Math.random() < (hero ? .025 : .035)) launch();
+      requestAnimationFrame(frame);
+    }
+    size(); addEventListener("resize", size);
+
+    if (reduce) {
+      for (let i = 0; i < 3; i++) burst(W * (.2 + i * .3), H * (.25 + (i % 2) * .1));
+      parts.forEach(p => { for (let j = 0; j < 18; j++) { p.x += p.vx; p.y += p.vy; }
+        ctx.globalAlpha = .7; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); });
+      return;
+    }
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) {
+        if (!W) size();
+        if (!looping) { looping = true; [0, 300, 650].forEach(t => setTimeout(launch, t)); requestAnimationFrame(frame); }
+      }
+    }).observe(canvas);
+    if (hero) {
+      document.querySelector(".hero").addEventListener("pointerdown", e => {
+        if (e.target.closest("a,button")) return;
+        const r = canvas.getBoundingClientRect(); burst(e.clientX - r.left, e.clientY - r.top);
+      });
+    }
   });
 })();
