@@ -138,6 +138,8 @@ svg.i { width: 34px; height: 34px; flex: none; fill: none; stroke: currentColor;
 .fact-big { grid-column: span 2; flex-direction: row; align-items: baseline; gap: 12px; background: var(--manha); color: var(--manha-t); }
 .fact-big b { font: 800 3.4rem/1 var(--display); }
 .sub { font: 800 1.4rem var(--display); margin: 34px 0 12px; }
+.pack { display: grid; gap: 22px; }
+.pack-group h4 { margin: 0 0 10px; font: 700 1.1rem var(--display); color: var(--gold); }
 .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .checklist li { padding-left: 32px; position: relative; }
 .checklist li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--gold); }
@@ -150,7 +152,7 @@ svg.i { width: 34px; height: 34px; flex: none; fill: none; stroke: currentColor;
 @media (min-width: 760px) {
   .facts { grid-template-columns: repeat(4, 1fr); }
   .fact-big, .fact:nth-child(4) { grid-column: span 1; flex-direction: column; }
-  .checklist { grid-template-columns: 1fr 1fr; }
+  .pack { grid-template-columns: 1fr 1fr; gap: 28px 40px; }
   .btn-block { display: inline-flex; width: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
