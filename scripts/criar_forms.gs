@@ -30,20 +30,10 @@ function criarFormulario() {
     .setChoiceValues(['Jovem', 'Jovem há mais tempo'])
     .setRequired(true);
 
-  form.addMultipleChoiceItem()
-    .setTitle('Sexo')
-    .setHelpText('Usado só para montar a escala da cozinha e do churrasco.')
-    .setChoiceValues(['Feminino', 'Masculino'])
-    .setRequired(true);
-
   form.addTextItem()
     .setTitle('WhatsApp')
     .setHelpText('Para mandar o resultado do sorteio no privado.')
     .setRequired(true);
-
-  form.addTextItem()
-    .setTitle('Alguma restrição alimentar ou alergia?')
-    .setRequired(false);
 
   // Planilha de respostas
   const planilha = SpreadsheetApp.create('Respostas: Réveillon no Sítio');
