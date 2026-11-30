@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 <a class="skip" href="#cronograma">Pular para o conteúdo</a>
@@ -40,6 +40,10 @@
   <symbol id="i-shirt" viewBox="0 0 32 32"><path d="M11 4l-7 4 3 6 3-1.5V28h12V12.5l3 1.5 3-6-7-4c-.5 2-2.5 3.5-5 3.5S11.5 6 11 4z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1"/></symbol>
   <symbol id="i-plug" viewBox="0 0 32 32"><rect x="3" y="12" width="26" height="9" rx="2"/><path d="M8 15v3M13 15v3M18 15v3M23 15v3"/><path d="M29 16.5h1"/></symbol>
+  <symbol id="i-soap" viewBox="0 0 32 32"><rect x="6" y="14" width="16" height="14" rx="3"/><path d="M10 14v-3h8v3"/><circle cx="24" cy="7" r="3"/><circle cx="18" cy="5" r="1.8"/><circle cx="27" cy="13" r="1.6"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 32 32"><path d="M6 28L18 16"/><path d="M22 4v4M22 16v4M14 12h4M26 12h4M17 7l2 2M25 15l2 2M17 17l2-2M25 9l2-2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 32 32"><path d="M2 7c9 5 19 5 28 0"/><path d="M6 9l2 8 3-7M14 11l2 8 2-8M21 10l3 7 2-8"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 32 32"><path d="M16 3c3 3 4 7 4 11v8h-8v-8c0-4 1-8 4-11z"/><path d="M12 18l-4 4v3h4M20 18l4 4v3h-4"/><path d="M14 26c0 2 1 3 2 4 1-1 2-2 2-4"/></symbol>
   <symbol id="i-tree" viewBox="0 0 32 32"><path d="M16 3L7 16h5l-6 8h20l-6-8h5z"/><path d="M16 24v5"/></symbol>
 </svg>
 
@@ -69,6 +73,7 @@
 <nav class="quicknav" aria-label="Seções">
   <a href="#cronograma">Cronograma</a>
   <a href="#levar">O que levar</a>
+  <a href="#racha">Racha</a>
   <a href="#inscricao">Inscrição</a>
   <a href="#escala">Escala</a>
   <a href="#sorteios">Sorteios</a>
@@ -157,13 +162,30 @@
         <li><svg class="i"><use href="#i-plug"/></svg>Régua de tomadas</li>
       </ul>
       <p class="levar-extra"><b>Se tiver, leve:</b> caixinha de som, violão ou jogos de mesa.</p>
-      <div class="vaquinha">
-        <h3>Vaquinha da festa</h3>
-        <p>A gente compra junto e todo mundo racha:</p>
-        <ul><li>Rojão</li><li>Lona</li><li>Sabão em pó</li><li>Estrelinha</li><li>Bexiga</li><li>Decoração</li></ul>
-        <p class="vaq-info"><b>Valor por pessoa:</b> a definir, depois que soubermos quantas pessoas vão.<br><b>Pix:</b> a definir.</p>
-      </div>
       <p class="levar-note"><b>Colchão, roupa de cama e toalha:</b> avisaremos depois que soubermos quantas pessoas vão.</p>
+    </div>
+  </section>
+
+  <!-- RACHA -->
+  <section id="racha" class="block">
+    <div class="block-head">
+      <h2>Racha</h2>
+      <p>A gente compra junto e divide entre todo mundo.</p>
+    </div>
+    <div class="pad">
+      <ul class="racha-grid">
+        <li class="t-noite"><svg class="i"><use href="#i-rocket"/></svg>Rojão</li>
+        <li class="t-tarde"><svg class="i"><use href="#i-slide"/></svg>Lona</li>
+        <li class="t-manha"><svg class="i"><use href="#i-soap"/></svg>Sabão em pó</li>
+        <li class="t-virada"><svg class="i"><use href="#i-sparkle"/></svg>Estrelinha</li>
+        <li class="t-anoitecer"><svg class="i"><use href="#i-balloon"/></svg>Bexiga</li>
+        <li class="t-fim"><svg class="i"><use href="#i-flag"/></svg>Decoração</li>
+      </ul>
+      <div class="racha-valor">
+        <div><small>Valor por pessoa</small><b>A definir</b></div>
+        <div><small>Pix</small><b>A definir</b></div>
+      </div>
+      <p class="hint">O valor sai depois que soubermos quantas pessoas vão.</p>
     </div>
   </section>
 
@@ -238,6 +260,6 @@
   <a href="#topo">Voltar ao topo</a>
 </footer>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
