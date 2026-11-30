@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <a class="skip" href="#cronograma">Pular para o conteúdo</a>
@@ -37,6 +37,9 @@
   <symbol id="i-mask" viewBox="0 0 32 32"><path d="M4 10c4-2 8-2 12 0 4-2 8-2 12 0 0 8-4 13-8 13-2 0-3-2-4-2s-2 2-4 2c-4 0-8-5-8-13z"/><path d="M8 14c1.5-1 3.5-1 5 0M19 14c1.5-1 3.5-1 5 0"/></symbol>
   <symbol id="i-book" viewBox="0 0 32 32"><path d="M4 7c4-1.5 8-1.5 12 1v18c-4-2.5-8-2.5-12-1z"/><path d="M28 7c-4-1.5-8-1.5-12 1v18c4-2.5 8-2.5 12-1z"/></symbol>
   <symbol id="i-guitar" viewBox="0 0 32 32"><path d="M19 13l8-8M25 3l4 4"/><path d="M17 11c-2-1-5 0-6 2-.5 1-1.5 1.5-3 1.5-3 0-5 3-4 6s3.5 6 7 6.5 5.5-1.5 5.5-4.5c0-1.5.5-2.5 1.5-3 2-1 3-4 2-6z"/><circle cx="13" cy="19" r="2"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 32 32"><path d="M11 4l-7 4 3 6 3-1.5V28h12V12.5l3 1.5 3-6-7-4c-.5 2-2.5 3.5-5 3.5S11.5 6 11 4z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 32 32"><rect x="3" y="12" width="26" height="9" rx="2"/><path d="M8 15v3M13 15v3M18 15v3M23 15v3"/><path d="M29 16.5h1"/></symbol>
   <symbol id="i-tree" viewBox="0 0 32 32"><path d="M16 3L7 16h5l-6 8h20l-6-8h5z"/><path d="M16 24v5"/></symbol>
 </svg>
 
@@ -65,6 +68,7 @@
 
 <nav class="quicknav" aria-label="Seções">
   <a href="#cronograma">Cronograma</a>
+  <a href="#levar">O que levar</a>
   <a href="#inscricao">Inscrição</a>
   <a href="#escala">Escala</a>
   <a href="#sorteios">Sorteios</a>
@@ -105,10 +109,11 @@
       <div class="band t-tarde"><svg class="i"><use href="#i-balloon"/></svg><div><small>11h</small><b>Guerra de bexiga</b><p>Ninguém sai seco.</p></div></div>
       <div class="band t-tarde"><svg class="i"><use href="#i-meal"/></svg><div><small>13h</small><b>Almoço</b></div></div>
       <div class="band t-tarde"><svg class="i"><use href="#i-hammock"/></svg><div><small>14h</small><b>Descanso</b></div></div>
-      <div class="band t-fim"><svg class="i"><use href="#i-cup"/></svg><div><small>16h</small><b>Lanche da tarde</b></div></div>
-      <div class="band t-fim"><svg class="i"><use href="#i-slide"/></svg><div><small>16h30</small><b>Lona + piscina</b><p>Escorregador de lona com sabão, depois a piscina.</p></div></div>
+      <div class="band t-tarde"><svg class="i"><use href="#i-slide"/></svg><div><small>15h</small><b>Lona + piscina</b><p>Escorregador de lona com sabão, depois a piscina.</p></div></div>
+      <div class="band t-fim"><svg class="i"><use href="#i-cup"/></svg><div><small>16h30</small><b>Lanche da tarde</b></div></div>
+      <div class="band t-fim"><svg class="i"><use href="#i-guitar"/></svg><div><small>17h</small><b>Tempo livre</b></div></div>
       <div class="band t-anoitecer"><svg class="i"><use href="#i-meal"/></svg><div><small>20h</small><b>Churrasco</b></div></div>
-      <div class="band t-noite"><svg class="i"><use href="#i-flash"/></svg><div><small>21h30</small><b>Esconde-esconde com lanterna</b><p>No escuro, pelos 13 hectares.</p></div></div>
+      <div class="band t-noite"><svg class="i"><use href="#i-flash"/></svg><div><small>21h30</small><b>Esconde-esconde com lanterna</b><p>No escuro, pelos 20 hectares.</p></div></div>
     </div>
 
     <div class="day" role="tabpanel" id="dia-02" aria-labelledby="tab-02" hidden>
@@ -132,6 +137,33 @@
       <div class="band t-tarde"><svg class="i"><use href="#i-broom"/></svg><div><small>13h30</small><b>Limpeza final geral</b><p>Todo mundo junto, deixando o sítio como encontramos.</p></div></div>
       <div class="band t-fim"><svg class="i"><use href="#i-cup"/></svg><div><small>16h</small><b>Lanche da tarde</b></div></div>
       <div class="band t-fim"><svg class="i"><use href="#i-car"/></svg><div><small>16h30</small><b>Volta</b><p>Até o próximo.</p></div></div>
+    </div>
+  </section>
+
+
+  <!-- O QUE LEVAR (destaque) -->
+  <section id="levar" class="levar">
+    <div class="levar-in">
+      <h2>Não esquece de levar</h2>
+      <ul class="levar-list">
+        <li><svg class="i"><use href="#i-shirt"/></svg>Roupa branca para a virada</li>
+        <li><svg class="i"><use href="#i-balloon"/></svg>Roupa que pode sujar e molhar</li>
+        <li><svg class="i"><use href="#i-pool"/></svg>Mais de uma roupa de banho</li>
+        <li><svg class="i"><use href="#i-boot"/></svg>Tênis para trilha</li>
+        <li><svg class="i"><use href="#i-ball"/></svg>Chuteira ou tênis para a quadra</li>
+        <li><svg class="i"><use href="#i-sun"/></svg>Protetor solar e repelente</li>
+        <li><svg class="i"><use href="#i-flash"/></svg>Lanterna</li>
+        <li><svg class="i"><use href="#i-gift"/></svg>Presente do sorteio</li>
+        <li><svg class="i"><use href="#i-plug"/></svg>Régua de tomadas</li>
+      </ul>
+      <p class="levar-extra"><b>Se tiver, leve:</b> caixinha de som, violão ou jogos de mesa.</p>
+      <div class="vaquinha">
+        <h3>Vaquinha da festa</h3>
+        <p>A gente compra junto e todo mundo racha:</p>
+        <ul><li>Rojão</li><li>Lona</li><li>Sabão em pó</li><li>Estrelinha</li><li>Bexiga</li><li>Decoração</li></ul>
+        <p class="vaq-info"><b>Valor por pessoa:</b> a definir, depois que soubermos quantas pessoas vão.<br><b>Pix:</b> a definir.</p>
+      </div>
+      <p class="levar-note"><b>Colchão, roupa de cama e toalha:</b> avisaremos depois que soubermos quantas pessoas vão.</p>
     </div>
   </section>
 
@@ -190,21 +222,12 @@
       <h2>Sobre o sítio</h2>
     </div>
     <div class="facts pad">
-      <div class="fact fact-big"><b>13</b><span>hectares de mato para explorar</span></div>
+      <div class="fact fact-big"><b>20</b><span>hectares de mato para explorar</span></div>
       <div class="fact"><svg class="i"><use href="#i-ball"/></svg><span>Quadra de futebol</span></div>
       <div class="fact"><svg class="i"><use href="#i-pool"/></svg><span>Piscina pequena (e disputada)</span></div>
       <div class="fact"><svg class="i"><use href="#i-tree"/></svg><span>Trilha no meio da mata</span></div>
     </div>
     <div class="pad">
-      <h3 class="sub">O que levar</h3>
-      <div class="pack">
-        <div class="pack-group"><h4>Roupas</h4><ul class="checklist"><li>Roupa para 4 dias (é calor)</li><li>Uma roupa que pode sujar e molhar, para a guerra de bexiga e a lona</li><li>Roupa branca para a virada</li><li>Um casaquinho leve para a noite</li><li>Pijama</li></ul></div>
-        <div class="pack-group"><h4>Piscina e sol</h4><ul class="checklist"><li>Roupa de banho (leve duas, uma seca enquanto usa a outra)</li><li>Toalha de banho e de piscina</li><li>Chinelo</li><li>Protetor solar</li><li>Boné ou chapéu</li><li>Óculos de sol</li></ul></div>
-        <div class="pack-group"><h4>Trilha e futebol</h4><ul class="checklist"><li>Tênis para trilha (que pode sujar de barro)</li><li>Chuteira society ou tênis para a quadra</li><li>Garrafinha de água</li><li>Repelente</li></ul></div>
-        <div class="pack-group"><h4>Dormir e banho</h4><ul class="checklist"><li>Travesseiro</li><li>Lençol e coberta fina</li><li>Itens de higiene: escova, pasta, sabonete, xampu, desodorante</li><li>Remédios de uso pessoal</li></ul></div>
-        <div class="pack-group"><h4>Noite e virada</h4><ul class="checklist"><li>Lanterna, para o esconde-esconde (a do celular gasta bateria)</li><li>Seu presente do sorteio</li><li>Bíblia ou caderno para a devocional</li></ul></div>
-        <div class="pack-group"><h4>Outros</h4><ul class="checklist"><li>Carregador de celular</li><li>Uma sacola para roupa suja e molhada</li><li>Violão, caixinha de som ou jogos de mesa, se tiver</li></ul></div>
-      </div>
     </div>
   </section>
 </main>
@@ -215,6 +238,6 @@
   <a href="#topo">Voltar ao topo</a>
 </footer>
 
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

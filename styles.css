@@ -159,3 +159,19 @@ svg.i { width: 34px; height: 34px; flex: none; fill: none; stroke: currentColor;
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.levar { background: var(--gold); color: #1A1F36; padding: 44px 0 40px; scroll-margin-top: 56px; }
+.levar-in { max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); }
+.levar h2 { margin: 0 0 18px; font: 800 clamp(2.1rem, 10vw, 3rem)/1 var(--display); letter-spacing: -.03em; }
+.levar-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.levar-list li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1.5px solid rgba(26,31,54,.15); font-weight: 600; font-size: 1.02rem; }
+.levar-list svg.i { width: 30px; height: 30px; }
+.levar-extra { margin: 16px 0 0; }
+.levar-note { margin: 16px 0 0; padding: 14px 16px; background: #1A1F36; color: #EEF0FA; border-radius: 14px; font-size: .95rem; }
+.levar-note b { color: var(--gold); }
+@media (min-width: 760px) { .levar-list { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+.vaquinha { margin-top: 22px; padding: 18px 16px; border: 2px dashed rgba(26,31,54,.45); border-radius: 14px; }
+.vaquinha h3 { margin: 0 0 4px; font: 800 1.4rem var(--display); }
+.vaquinha p { margin: 0; }
+.vaquinha ul { margin: 8px 0 10px; padding-left: 1.1em; columns: 2; font-weight: 600; }
+.vaq-info { font-size: .95rem; }
