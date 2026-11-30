@@ -9,7 +9,7 @@ Uso:
 Regras aplicadas:
   - só entra quem está presente no dia
   - turnos: Manhã, Tarde, Noite
-  - cozinha: mulheres (exceto churrasco, que fica com os homens), sempre com ajudantes de qualquer sexo
+  - refeições não são sorteadas (aparecem como "A definir"; churrasco do dia 31 com os tios)
   - banheiros + louça: uma equipe única por turno
   - cada turno com metade "Jovem" e metade "Jovem há mais tempo" (o mais perto possível)
   - rodízio: penaliza repetir o mesmo turno e quem já trabalhou mais
@@ -31,18 +31,19 @@ DIAS = ["31/12", "01/01", "02/01", "03/01"]
 TITULOS = {"31/12": "Qui · a virada", "01/01": "Sex", "02/01": "Sáb", "03/01": "Dom · despedida"}
 TURNOS = ["Manhã", "Tarde", "Noite"]
 
-# Tarefas de cada turno: (nome, vagas, sexo exigido ou None). Vagas "todos" = todo mundo presente.
-# Refeições: Manhã = café da manhã · Tarde = almoço + lanche da tarde · Noite = janta
-def refeicao(nome, cozinha="F"):
-    quem = "Cozinha" if cozinha == "F" else "Churrasqueiros"
-    return [(f"{quem}: {nome}", 2, cozinha), ("Ajudantes", 2, None), ("Banheiros + louça", 2, None)]
+# Tarefas de cada turno: (nome, vagas, sexo exigido ou None).
+#   vagas = número  -> sorteado (com rodízio e metade de cada categoria)
+#   vagas = "todos" -> todo mundo presente no dia
+#   vagas = "texto" -> não sorteia; aparece o texto (ex.: "A definir")
+# As refeições NÃO são sorteadas: quem cozinha será combinado depois.
+def turno(refeicao, quem="A definir"):
+    return [(refeicao, quem, None), ("Banheiros + louça", 2, None)]
 
-CAFE, ALMOCO, JANTA = refeicao("café da manhã"), refeicao("almoço + lanche"), refeicao("janta")
 PLANO = {
-    "31/12": {"Tarde": refeicao("café da tarde"), "Noite": refeicao("ceia")},  # chegada às 15h
-    "01/01": {"Manhã": CAFE, "Tarde": ALMOCO, "Noite": refeicao("churrasco", cozinha="M")},
-    "02/01": {"Manhã": CAFE, "Tarde": ALMOCO, "Noite": JANTA},
-    "03/01": {"Manhã": CAFE, "Tarde": ALMOCO + [("Limpeza final geral", "todos", None)]},
+    "31/12": {"Tarde": turno("Café da tarde"), "Noite": turno("Ceia com churrasco", "Os tios")},  # chegada às 15h
+    "01/01": {"Manhã": turno("Café da manhã"), "Tarde": turno("Almoço + lanche"), "Noite": turno("Janta")},
+    "02/01": {"Manhã": turno("Café da manhã"), "Tarde": turno("Almoço + lanche"), "Noite": turno("Janta")},
+    "03/01": {"Manhã": turno("Café da manhã"), "Tarde": turno("Almoço + lanche") + [("Limpeza final geral", "todos", None)]},
 }
 CATS = ("Jovem", "Jovem há mais tempo")
 
@@ -58,7 +59,7 @@ def montar_turno(presentes, tarefas, carga, mesmo_turno, turno, usados_no_dia, p
 
     def score(p):
         n = p["nome"]
-        return (n in usados_no_dia, carga[n] + 2 * mesmo_turno[(n, turno)], rng.random())
+        return (n in usados_no_dia, carga[n], mesmo_turno[(n, turno)], rng.random())
 
     for tarefa, n_vagas, sexo in tarefas:
         nomes = []
@@ -102,11 +103,13 @@ def main():
             tarefas = PLANO.get(dia, {}).get(turno)
             if not tarefas:
                 continue
-            normais = [t for t in tarefas if t[1] != "todos"]
+            normais = [t for t in tarefas if isinstance(t[1], int)]
             todos = [t for t in tarefas if t[1] == "todos"]
+            fixos = [t for t in tarefas if isinstance(t[1], str) and t[1] != "todos"]
             res, escolhidos = montar_turno(presentes, normais, carga, mesmo_turno, turno, usados, proibidos, rng)
             for n in escolhidos:
                 carga[n] += 1; mesmo_turno[(n, turno)] += 1; usados.add(n)
+            res = [{"tarefa": t[0], "pessoas": [t[1]]} for t in fixos] + res
             res += [{"tarefa": t[0], "pessoas": sorted(p["nome"] for p in presentes)} for t in todos]
             turnos_dia.append({"turno": turno, "tarefas": res})
         saida.append({"data": dia, "titulo": TITULOS[dia], "turnos": turnos_dia})
