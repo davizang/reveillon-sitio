@@ -172,6 +172,7 @@ svg.i { width: 34px; height: 34px; flex: none; fill: none; stroke: currentColor;
 @media (min-width: 760px) { .levar-list { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
 .racha-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .racha-grid li { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; background: var(--bg); color: var(--fg); font: 800 1.15rem var(--display); }
+.racha-grid li.t-comida { grid-column: 1 / -1; flex-direction: row; align-items: center; background: var(--gold); color: var(--ink); }
 .racha-grid li.t-virada { border: 1.5px solid rgba(242,193,78,.45); }
 .racha-valor { margin-top: 28px; padding: 6px 18px 14px; background: rgba(242,193,78,.08); border-left: 4px solid var(--gold); border-radius: 4px; }
 .rv-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(242,193,78,.2); }
