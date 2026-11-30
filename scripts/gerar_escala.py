@@ -37,7 +37,7 @@ TURNOS = ["Manhã", "Tarde", "Noite"]
 #   vagas = "texto" -> não sorteia; aparece o texto (ex.: "A definir")
 # As refeições NÃO são sorteadas: quem cozinha será combinado depois.
 def turno(refeicao, quem="A definir"):
-    return [(refeicao, quem, None), ("Banheiros + louça", 2, None)]
+    return [(refeicao, quem, None), ("Banheiros + louça", 3, None)]
 
 PLANO = {
     "31/12": {"Tarde": turno("Café da tarde"), "Noite": turno("Ceia com churrasco", "Os tios")},  # chegada às 15h
