@@ -173,8 +173,9 @@ svg.i { width: 34px; height: 34px; flex: none; fill: none; stroke: currentColor;
 .racha-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .racha-grid li { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; background: var(--bg); color: var(--fg); font: 800 1.15rem var(--display); }
 .racha-grid li.t-virada { border: 1.5px solid rgba(242,193,78,.45); }
-.racha-valor { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-.racha-valor div { padding: 14px 16px; border-radius: 16px; border: 1.5px dashed rgba(242,193,78,.55); }
-.racha-valor small { display: block; color: var(--muted); font-size: .85rem; }
-.racha-valor b { font: 800 1.3rem var(--display); color: var(--gold); }
+.racha-valor { margin-top: 28px; padding: 6px 18px 14px; background: rgba(242,193,78,.08); border-left: 4px solid var(--gold); border-radius: 4px; }
+.rv-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(242,193,78,.2); }
+.rv-row span { color: var(--muted); }
+.rv-row b { font: 800 1.2rem var(--display); color: var(--gold); }
+.racha-valor p { margin: 10px 0 0; font-size: .88rem; color: var(--muted); }
 @media (min-width: 760px) { .racha-grid { grid-template-columns: repeat(3, 1fr); } }
