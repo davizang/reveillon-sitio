@@ -173,3 +173,40 @@ const VIRADA = new Date("2027-01-01T00:00:00-03:00");
     }
   });
 })();
+
+/* ---------- Páginas ---------- */
+(function pages() {
+  const hero = document.querySelector(".hero"), menu = document.querySelector(".home-menu");
+  const pages = [...document.querySelectorAll("section.page")];
+  function show() {
+    const id = location.hash.slice(1);
+    const page = pages.find(p => p.id === id);
+    hero.hidden = menu.hidden = !!page;
+    pages.forEach(p => p.hidden = p !== page);
+    window.scrollTo(0, 0);
+  }
+  addEventListener("hashchange", show); show();
+})();
+
+/* ---------- Galeria do sítio ---------- */
+(function gallery() {
+  const g = document.querySelector(".gallery"); if (!g) return;
+  const slides = [...g.querySelectorAll(".slide")], dots = g.querySelector(".dots");
+  slides.forEach(() => dots.appendChild(document.createElement("i")));
+  let i = 0, timer;
+  function go(n) {
+    slides[i].classList.remove("on"); dots.children[i].classList.remove("on");
+    const v0 = slides[i].querySelector("video"); if (v0) v0.pause();
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add("on"); dots.children[i].classList.add("on");
+    const v = slides[i].querySelector("video");
+    clearTimeout(timer);
+    if (v) { v.muted = true; v.currentTime = 0; v.play().catch(() => {}); timer = setTimeout(() => go(i + 1), 8000); }
+    else timer = setTimeout(() => go(i + 1), 4000);
+  }
+  dots.children[0].classList.add("on");
+  timer = setTimeout(() => go(1), 4000);
+  let x0 = null;
+  g.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  g.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
+})();

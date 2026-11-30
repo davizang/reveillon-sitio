@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 <a class="skip" href="#cronograma">Pular para o conteúdo</a>
@@ -44,6 +44,7 @@
   <symbol id="i-sparkle" viewBox="0 0 32 32"><path d="M6 28L18 16"/><path d="M22 4v4M22 16v4M14 12h4M26 12h4M17 7l2 2M25 15l2 2M17 17l2-2M25 9l2-2"/></symbol>
   <symbol id="i-flag" viewBox="0 0 32 32"><path d="M2 7c9 5 19 5 28 0"/><path d="M6 9l2 8 3-7M14 11l2 8 2-8M21 10l3 7 2-8"/></symbol>
   <symbol id="i-rocket" viewBox="0 0 32 32"><path d="M16 3c3 3 4 7 4 11v8h-8v-8c0-4 1-8 4-11z"/><path d="M12 18l-4 4v3h4M20 18l4 4v3h-4"/><path d="M14 26c0 2 1 3 2 4 1-1 2-2 2-4"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 32 32"><rect x="6" y="5" width="20" height="24" rx="3"/><path d="M12 5V3h8v2"/><path d="M11 15l3 3 6-6M11 23h10"/></symbol>
   <symbol id="i-tree" viewBox="0 0 32 32"><path d="M16 3L7 16h5l-6 8h20l-6-8h5z"/><path d="M16 24v5"/></symbol>
 </svg>
 
@@ -70,19 +71,20 @@
   </svg>
 </header>
 
-<nav class="quicknav" aria-label="Seções">
-  <a href="#cronograma">Cronograma</a>
-  <a href="#levar">O que levar</a>
-  <a href="#racha">Racha</a>
-  <a href="#inscricao">Inscrição</a>
-  <a href="#escala">Escala</a>
-  <a href="#sorteios">Sorteios</a>
-  <a href="#sitio">O sítio</a>
-</nav>
 
+<nav class="home-menu" aria-label="Seções">
+  <a class="tile tile-crono" href="#cronograma"><span class="sky" aria-hidden="true"><i class="t-manha"></i><i class="t-tarde"></i><i class="t-fim"></i><i class="t-anoitecer"></i><i class="t-noite"></i><i class="t-virada"></i></span><b>Cronograma</b><small>O que rola em cada dia, hora a hora</small></a>
+  <a class="tile tile-gold" href="#inscricao"><svg class="i"><use href="#i-clip"/></svg><b>Inscrição</b><small>Leva um minuto</small></a>
+  <a class="tile" href="#levar"><svg class="i"><use href="#i-shirt"/></svg><b>O que levar</b><small>Pra ninguém esquecer</small></a>
+  <a class="tile" href="#racha"><svg class="i"><use href="#i-meal"/></svg><b>Racha</b><small>Comida e festa</small></a>
+  <a class="tile" href="#sorteios"><svg class="i"><use href="#i-gift"/></svg><b>Sorteios</b><small>Amigo da onça e secreto</small></a>
+  <a class="tile" href="#escala"><svg class="i"><use href="#i-broom"/></svg><b>Escala</b><small>Quem faz o quê</small></a>
+  <a class="tile" href="#sitio"><svg class="i"><use href="#i-tree"/></svg><b>O sítio</b><small>Fotos e como chegar</small></a>
+</nav>
 <main>
   <!-- CRONOGRAMA -->
-  <section id="cronograma" class="block">
+  <section id="cronograma" class="block page" hidden>
+    <div class="pagebar"><a href="#" class="back">‹ Início</a></div>
     <div class="block-head">
       <h2>Cronograma</h2>
       <p>Horários aproximados. Cada atividade tem a cor da hora em que acontece.</p>
@@ -147,7 +149,8 @@
 
 
   <!-- O QUE LEVAR (destaque) -->
-  <section id="levar" class="levar">
+  <section id="levar" class="levar page" hidden>
+    <div class="pagebar"><a href="#" class="back">‹ Início</a></div>
     <div class="levar-in">
       <h2>Não esquece de levar</h2>
       <ul class="levar-list">
@@ -167,7 +170,8 @@
   </section>
 
   <!-- RACHA -->
-  <section id="racha" class="block">
+  <section id="racha" class="block page" hidden>
+    <div class="pagebar"><a href="#" class="back">‹ Início</a></div>
     <div class="block-head">
       <h2>Racha</h2>
       <p>A gente compra junto e divide entre todo mundo.</p>
@@ -191,7 +195,8 @@
   </section>
 
   <!-- INSCRIÇÃO -->
-  <section id="inscricao" class="block block-light">
+  <section id="inscricao" class="block block-light page" hidden>
+    <div class="pagebar"><a href="#" class="back">‹ Início</a></div>
     <div class="block-head">
       <h2>Inscrição</h2>
       <p>Seu nome, os dias em que você vai estar lá e sua categoria: <b>Jovem</b> ou <b>Jovem há mais tempo</b>. É com isso que a escala é montada.</p>
@@ -206,7 +211,8 @@
   </section>
 
   <!-- ESCALA -->
-  <section id="escala" class="block">
+  <section id="escala" class="block page" hidden>
+    <div class="pagebar"><a href="#" class="back">‹ Início</a></div>
     <div class="block-head">
       <h2>Escala de tarefas</h2>
       <p>Por dia e turno. Só entra quem estiver no sítio no dia, com rodízio para ninguém pegar sempre o mesmo turno.</p>
@@ -221,7 +227,8 @@
   </section>
 
   <!-- SORTEIOS -->
-  <section id="sorteios" class="block">
+  <section id="sorteios" class="block page" hidden>
+    <div class="pagebar"><a href="#" class="back">‹ Início</a></div>
     <div class="block-head">
       <h2>Sorteios</h2>
       <p>A participação é obrigatória, e o sorteio é feito dentro de cada grupo. A troca de presentes é logo depois da virada, por volta de 0h30.</p>
@@ -240,9 +247,23 @@
   </section>
 
   <!-- SÍTIO -->
-  <section id="sitio" class="block">
+  <section id="sitio" class="block page" hidden>
+    <div class="pagebar"><a href="#" class="back">‹ Início</a></div>
     <div class="block-head">
       <h2>Sobre o sítio</h2>
+      <p>Uma vista incrível.</p>
+    </div>
+    <div class="pad">
+      <div class="gallery" aria-roledescription="galeria" aria-label="Fotos do sítio">
+        <figure class="slide on"><img src="fotos/sitio-1.jpg" alt="Vista do alto do morro, com mata e o mar ao fundo" loading="eager"></figure>
+        <figure class="slide"><img src="fotos/sitio-2.jpg" alt="Vale coberto de mata visto da trilha" loading="lazy"></figure>
+        <figure class="slide"><img src="fotos/sitio-3.jpg" alt="Mirante da trilha com pedras e a mata embaixo" loading="lazy"></figure>
+        <figure class="slide"><video src="fotos/sitio-video.mp4" poster="fotos/sitio-video-poster.jpg" muted playsinline loop preload="metadata" aria-label="Vídeo do sítio"></video></figure>
+        <figure class="slide"><img src="fotos/sitio-4.jpg" alt="Gramado com a vista do vale" loading="lazy"></figure>
+        <figure class="slide"><img src="fotos/sitio-5.jpg" alt="Sala da casa de madeira com a porta aberta para a vista" loading="lazy"></figure>
+        <figure class="slide"><img style="object-position: center 82%" src="fotos/sitio-6.jpg" alt="Piscina ao lado da casa, entre as árvores" loading="lazy"></figure>
+        <div class="dots" aria-hidden="true"></div>
+      </div>
     </div>
     <div class="facts pad">
       <div class="fact fact-big"><b>20</b><span>hectares de mato para explorar</span></div>
@@ -251,6 +272,15 @@
       <div class="fact"><svg class="i"><use href="#i-tree"/></svg><span>Trilha no meio da mata</span></div>
     </div>
     <div class="pad">
+    </div>
+      <div class="pad local">
+      <h3 class="sub">Como chegar</h3>
+      <p class="local-addr">Estrada Ricardo Vieira Barcelos, 818</p>
+      <div class="mapa"><iframe title="Mapa do sítio" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Estrada%20Ricardo%20Vieira%20Barcelos%2C%20818&output=embed"></iframe></div>
+      <div class="local-btns">
+        <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=Estrada%20Ricardo%20Vieira%20Barcelos%2C%20818" target="_blank" rel="noopener">Google Maps</a>
+        <a class="btn btn-ghost" href="https://waze.com/ul?q=Estrada%20Ricardo%20Vieira%20Barcelos%2C%20818&navigate=yes" target="_blank" rel="noopener">Waze</a>
+      </div>
     </div>
   </section>
 </main>
@@ -261,6 +291,6 @@
   <a href="#topo">Voltar ao topo</a>
 </footer>
 
-<script src="app.js?v=10"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
