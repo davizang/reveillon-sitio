@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Amigo da onça</title>
+<meta property="og:title" content="Seu amigo da onça 🐆">
+<meta property="og:description" content="Abra só você. Quem você tirou está aqui dentro.">
+<meta name="theme-color" content="#0B1130">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --night:#141B3D; --deep:#0B1130; --gold:#F2C14E; --text:#EEF0FA; --muted:#B7BEDD; --fim:#F6B66B; --ink:#1A1F36; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100svh; background: radial-gradient(120% 60% at 50% 100%, #2B3F7A 0%, transparent 60%), linear-gradient(180deg, var(--deep), #1E2A5A); color:var(--text); font:400 1rem/1.55 "Figtree",system-ui,sans-serif; display:flex; flex-direction:column; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; }
+  main { position:relative; flex:1; width:100%; max-width:520px; margin:0 auto; padding:56px 20px 40px; display:flex; flex-direction:column; justify-content:center; }
+  small.k { color:var(--gold); font-weight:600; }
+  h1 { margin:6px 0 10px; font:800 clamp(2.6rem,13vw,3.6rem)/.95 "Bricolage Grotesque",sans-serif; letter-spacing:-.03em; }
+  p { margin:0 0 14px; color:var(--muted); }
+  .card { margin:22px 0; border-radius:22px; background:var(--fim); color:#3A1E05; padding:26px 22px; text-align:center; min-height:150px; display:flex; flex-direction:column; justify-content:center; }
+  .card small { font-weight:700; opacity:.8; }
+  .card b { display:block; font:800 clamp(2rem,10vw,2.8rem)/1.05 "Bricolage Grotesque",sans-serif; letter-spacing:-.02em; margin-top:6px; word-break:break-word; }
+  .card.hidden b { filter: blur(14px); user-select:none; }
+  button { appearance:none; border:0; cursor:pointer; width:100%; min-height:58px; border-radius:999px; background:var(--gold); color:var(--ink); font:700 1.1rem "Figtree",sans-serif; }
+  button:active { transform:scale(.98); }
+  ul { margin:6px 0 0; padding-left:1.1em; } li { margin:4px 0; }
+  .rules { margin-top:22px; padding:16px 18px; border-radius:16px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); }
+  .rules h2 { margin:0; font:800 1.15rem "Bricolage Grotesque",sans-serif; }
+  .err { text-align:center; }
+  a { color:var(--gold); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<canvas id="fw" aria-hidden="true"></canvas>
+<main>
+  <div id="ok" hidden>
+    <small class="k">Amigo da onça · Réveillon no Sítio</small>
+    <h1>Oi, <span id="nome"></span>!</h1>
+    <p>Esse link é só seu. Confere se ninguém está olhando a tela.</p>
+    <div class="card hidden" id="card"><small>Você tirou</small><b id="alvo" aria-live="polite">••••••</b></div>
+    <button id="ver">Mostrar quem eu tirei</button>
+    <div class="rules">
+      <h2>Regras</h2>
+      <ul>
+        <li>Presente de até <b>R$ 20</b>.</li>
+        <li>Tem que ser zoeira: quanto mais inútil, melhor.</li>
+        <li>Não conta pra ninguém quem você tirou.</li>
+        <li>A troca é logo depois da virada, por volta de 0h30.</li>
+      </ul>
+    </div>
+  </div>
+  <div id="bad" class="err" hidden>
+    <h1>Link incompleto</h1>
+    <p>Esse link não abriu direito. Peça para mandarem de novo e abra tocando direto nele.</p>
+    <p><a href="./">Ir para o site do Réveillon</a></p>
+  </div>
+</main>
+<script>
+(function () {
+  const K = "sitio-2027-onca";
+  function decode(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "=";
+    const bin = atob(s); const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) ^ K.charCodeAt(i % K.length);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  let d = null;
+  try { d = decode(location.hash.slice(1)); } catch (e) {}
+  if (!d || !d.n || !d.t) { document.getElementById("bad").hidden = false; return; }
+  document.getElementById("ok").hidden = false;
+  document.getElementById("nome").textContent = d.n.split(" ")[0];
+  document.getElementById("ver").addEventListener("click", function () {
+    document.getElementById("alvo").textContent = d.t;
+    document.getElementById("card").classList.remove("hidden");
+    this.hidden = true; boom();
+  });
+
+  // fogos ao revelar
+  const cv = document.getElementById("fw"), ctx = cv.getContext("2d");
+  const cols = ["#F2C14E", "#FFE08A", "#5CC8D0", "#FF8FA3", "#FFFFFF"];
+  let parts = [], run = false;
+  function size() { const r = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * r; cv.height = innerHeight * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
+  size(); addEventListener("resize", size);
+  function burst(x, y) { const c = cols[Math.random() * cols.length | 0]; for (let i = 0; i < 50; i++) { const a = i / 50 * Math.PI * 2, v = 1.5 + Math.random() * 2.5; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c }); } }
+  function frame() {
+    ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0,.22)"; ctx.fillRect(0, 0, innerWidth, innerHeight);
+    ctx.globalCompositeOperation = "lighter";
+    parts = parts.filter(p => { p.x += p.vx; p.y += p.vy; p.vy += .035; p.l -= .013; ctx.globalAlpha = Math.max(p.l, 0); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 7); ctx.fill(); return p.l > 0; });
+    ctx.globalAlpha = 1;
+    if (parts.length) requestAnimationFrame(frame); else run = false;
+  }
+  function boom() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    [0, 250, 500].forEach((t, i) => setTimeout(() => { burst(innerWidth * (.25 + i * .25), innerHeight * (.2 + (i % 2) * .1)); if (!run) { run = true; requestAnimationFrame(frame); } }, t));
+  }
+})();
+</script>
+</body>
+</html>
